@@ -13,6 +13,7 @@ jobs:
         with:
           gradle-version: '8.7'
       - run: unzip FoldIsland.zip -d src
+      - run: sed -i '/^import android.media.session/a import android.media.session.MediaController' src/app/src/main/java/com/example/island/IslandService.kt
       - run: gradle -p src assembleDebug
       - uses: actions/upload-artifact@v4
         with:
